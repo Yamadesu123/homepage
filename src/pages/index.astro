@@ -9,9 +9,9 @@ const snsLinks = [
   { name: 'Bluesky', url: 'https://bsky.app/profile/yamap-dayou.bsky.social', icon: 'svg-bluesky', color: '#0085ff' },
   { name: 'github', url: 'https://github.com/Wan-Dog', icon: 'fa-brands fa-github', color: '#ffffff' },
   { name: 'eventernote', url: 'https://www.eventernote.com/users/Yamadesu123', icon: 'fa-solid fa-calendar-days', color: '#ffb6c1' },
-　{ name: 'note', url: 'https://note.com/yamadesu123/portal', icon: 'fa-solid fa-pen-to-square', color: '#41c9b4' },
-　{ name: 'Spotify', url: 'https://open.spotify.com/user/313lbxptwlw7af6ioksfkosxz7ri?si=EsVd-RA-QeaC1y9ezCgGEg&utm_source=copy-link', icon: 'fa-brands fa-spotify', color: '#1DB954' },
-　{ name: 'Steam', url: 'https://steamcommunity.com/profiles/76561199870251886/', icon: 'fa-brands fa-steam', color: '#66c0f4' },
+  { name: 'note', url: 'https://note.com/yamadesu123/portal', icon: 'fa-solid fa-pen-to-square', color: '#41c9b4' },
+  { name: 'Spotify', url: 'https://open.spotify.com/user/313lbxptwlw7af6ioksfkosxz7ri?si=EsVd-RA-QeaC1y9ezCgGEg&utm_source=copy-link', icon: 'fa-brands fa-spotify', color: '#1DB954' },
+  { name: 'Steam', url: 'https://steamcommunity.com/profiles/76561199870251886/', icon: 'fa-brands fa-steam', color: '#66c0f4' },
 ];
 ---
 <Layout title="My Profile - YamaP's Profile">
@@ -186,3 +186,57 @@ const snsLinks = [
   }
 
   /* SNS
+/* ヘッダーSNSアイコン */
+.header-sns-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-sns-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* フッターSNSアイコン */
+.sns-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto 20px;
+}
+
+.sns-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.sns-link:hover {
+  transform: translateY(-4px);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-sns-icons {
+    gap: 10px;
+  }
+
+  .sns-icons {
+    gap: 22px;
+    padding: 0 15px;
+  }
+}
