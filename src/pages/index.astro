@@ -87,12 +87,12 @@ const favoriteGroups: FavoriteGroup[] = [
 ];
 ---
 
-<Layout title="my profile">
+<Layout title="YamaP">
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-brand" aria-label="my profile トップへ">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span>my profile</span>
+      <a href="/" class="site-brand" aria-label="YamaP トップへ">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>YamaP</span>
       </a>
 
       <nav class="social-menu" aria-label="SNS・外部プロフィール">
@@ -108,9 +108,9 @@ const favoriteGroups: FavoriteGroup[] = [
 
   <main class="site-shell">
     <aside class="profile-panel" aria-labelledby="profile-name">
-      <img class="profile-avatar" src={profileImage.src} alt="my profile のプロフィール画像" />
+      <img class="profile-avatar" src={profileImage.src} alt="YamaP のプロフィール画像" />
       <p class="eyebrow">USER_PROFILE</p>
-      <h1 id="profile-name">my profile</h1>
+      <h1 id="profile-name">YamaP</h1>
 
       <nav class="page-nav" aria-label="ページ内メニュー">
         <a href="#introduction">自己紹介</a>
@@ -207,7 +207,15 @@ const favoriteGroups: FavoriteGroup[] = [
       <section id="vlog" class="content-panel" aria-labelledby="vlog-title">
         <h2 id="vlog-title"><span aria-hidden="true">◆</span> vlog</h2>
 
-        {vlogs.length > 0 ? (
+        <iframe
+          class="note-embed"
+          src="https://note.com/embed/notes/n8a538915d2df"
+          style="border: 0; display: block; max-width: 100%; width: 494px; padding: 0px; margin: 10px 0px; position: static; visibility: visible;"
+          height="400"
+        ></iframe>
+        <script is:inline async src="https://note.com/scripts/embed.js" charset="utf-8"></script>
+
+        {vlogs.length > 0 && (
           <div class="vlog-list">
             {vlogs.map((item) => (
               <a class="vlog-link" href={item.url} target="_blank" rel="noopener noreferrer">
@@ -220,8 +228,6 @@ const favoriteGroups: FavoriteGroup[] = [
               </a>
             ))}
           </div>
-        ) : (
-          <p class="vlog-empty">COMING SOON / 準備中...</p>
         )}
       </section>
 
@@ -260,7 +266,7 @@ const favoriteGroups: FavoriteGroup[] = [
       ))}
     </div>
     <p>Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></p>
-    <p>&copy; 2026 my profile</p>
+    <p>&copy; 2026 YamaP</p>
     <p class="disclaimer">当サイトは個人によるプロフィールであり、各権利所有者様、関係各社様とは一切関係ありません。使用している著作物（画像等）の権利は、それぞれの権利所有者様に帰属します。</p>
   </footer>
 </Layout>
