@@ -2,46 +2,73 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="About - このサイトについて">
-  <main class="container">
-    <section class="white-block">
-      <h1 class="text-3xl font-bold text-blue-600 mb-4">ようこそ！</h1>
-      
-      <p class="text-gray-700 leading-relaxed mb-4">
-        これはあなたの紹介サイトの「Aboutページ」です。
-      </p>
-      
-      <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded mb-8">
-        クリック！
-      </button>
-
-      <hr class="my-8" />
-
-      <h2 class="text-xl font-semibold mb-2">このサイトについて</h2>
-      <p class="text-gray-600">
-        推し活の記録やSNSリンクをまとめるためにAstroで作成しています。
-      </p>
-      
-      <!-- トップに戻るリンク -->
-      <div class="mt-8">
-        <a href="/" class="text-blue-500 underline">トップページに戻る</a>
-      </div>
+<Layout title="このサイトについて | YamaP's Archive">
+  <main class="about-page">
+    <section class="about-panel" aria-labelledby="about-title">
+      <p class="about-eyebrow">ABOUT_THIS_SITE</p>
+      <h1 id="about-title">このサイトについて</h1>
+      <p>推し活の記録やSNSリンク、日々使うデバイス環境をまとめるための個人サイトです。</p>
+      <a href="/" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> トップページに戻る</a>
     </section>
   </main>
 </Layout>
 
 <style>
-  /* index.astro と同じスタイルを当てて中央に寄せる */
-  .container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 40px 20px;
+  .about-page {
+    width: min(100% - 40px, 700px);
+    margin: 80px auto;
   }
-  .white-block {
-    background: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    text-align: center;
+
+  .about-panel {
+    padding: 32px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .about-eyebrow {
+    margin: 0 0 7px;
+    color: var(--blue);
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 1.65rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    color: var(--blue-soft);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    border-color: var(--blue);
+    background: var(--surface-raised);
+  }
+
+  @media (max-width: 720px) {
+    .about-page {
+      width: min(100% - 28px, 620px);
+      margin: 36px auto;
+    }
+
+    .about-panel { padding: 25px 20px; }
   }
 </style>
